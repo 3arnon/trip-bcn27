@@ -480,13 +480,17 @@
   const WD = ['א׳', 'ב׳', 'ג׳', 'ד׳', 'ה׳', 'ו׳', 'ש׳'];
   const todoRow = x => {
     const dt = new Date(x.d + 'T12:00:00');
+    // מבצע עם תאריך סיום: מוצג עד סוף היום שב־until, ואחר כך נעלם לבד
+    const deal = x.deal && new Date(x.deal.until + 'T23:59:59') >= new Date() ? x.deal : null;
+    const link = (u, label) => `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(label)}</a>`;
     return `<li><details class="todo-item"><summary>
       <span class="todo-date"><b>${dt.getDate()}.${dt.getMonth() + 1}</b><small>יום ${WD[dt.getDay()]}</small></span>
       <span class="todo-what"><small>${esc(x.t)}</small><b><span aria-hidden="true">${x.ic}</span> ${esc(x.name)}</b></span>
     </summary><div class="todo-more">
       <p>${esc(x.about)}</p>
+      ${deal ? `<p class="todo-how todo-deal">⏰ ${esc(deal.text)}</p>` : ''}
       ${x.how ? `<p class="todo-how">${esc(x.how)}</p>` : ''}
-      ${x.url ? `<div class="docs-actions"><a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.go || 'לאתר')}</a>${x.pre ? '<span class="todo-pre">התאריך כבר מוזן</span>' : ''}</div>` : ''}
+      ${x.url || (deal && deal.url) ? `<div class="docs-actions">${deal && deal.url ? link(deal.url, deal.go || 'למבצע') : ''}${x.url ? link(x.url, x.go || 'לאתר') : ''}${x.pre ? '<span class="todo-pre">התאריך כבר מוזן</span>' : ''}</div>` : ''}
     </div></details></li>`;
   };
   const todoOpen = T.todo.filter(x => !x.done).sort((a, b) => a.d.localeCompare(b.d));

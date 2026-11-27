@@ -471,6 +471,8 @@ h2 { margin: 0; font-family: var(--display); font-weight: 400; font-size: clamp(
 .todo-more { padding: 0 14px 14px; font-size: 15px; }
 .todo-more p { margin: 0 0 8px; }
 .todo-how { padding: 10px 12px; border-radius: 10px; background: var(--paper); border-inline-start: 3px solid #d8261c; }
+.todo-deal { background: #fff6e0; border-inline-start-color: #e08a00; font-weight: 600; }
+@media (prefers-color-scheme: dark) { .todo-deal { background: #3a2c0a; } }
 .todo-pre { display: inline-block; margin-inline-start: 8px; font-size: 13px; font-weight: 700; color: var(--olive); }
 .todo-more .docs-actions { margin-top: 10px; }
 .todo-done .todo-item { opacity: .7; }
