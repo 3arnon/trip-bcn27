@@ -93,7 +93,7 @@ window.TRIP = {
       url: 'https://www.royalcaribbean.com/account/cruise-planner', go: 'ל־Cruise Planner' },
     { d: '2027-08-15', t: 'לפני השייט', name: 'הזמנות באונייה: מופעים ומסעדות', ic: '🎭',
       about: 'את המופעים הגדולים ואת המסעדות המיוחדות שווה לשריין מראש, לפני שמתמלא',
-      how: 'גם זה ב־Cruise Planner. נבדוק מתי נפתחות ההזמנות, ונעדכן בקבוצה',
+      how: 'גם זה ב־Cruise Planner ובאפליקציה של Royal Caribbean. ב־1.6.2027 נזכיר בקבוצה לבדוק אם נפתחה ההרשמה לחבילות, מופעים, מסעדות וסיורים',
       url: 'https://www.royalcaribbean.com/account/cruise-planner', go: 'ל־Cruise Planner' },
     { d: '2027-08-15', t: '15–22.8', name: 'Legend of the Seas', ic: '🛳️', done: true,
       about: 'Royal Caribbean, שבוע בים התיכון מנמל ברצלונה. הוזמן לכל ה־12' },
